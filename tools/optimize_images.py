@@ -20,7 +20,7 @@ NUMBERED = {
     "elenor-website": "Elenor Website",
     "elenor-os": "HR System",
     "gts-erp": "Storage HR Accounting System",
-    "geo-audit": "GEO Agent",
+    "geo-audit": os.path.join("_shots", "geo-audit"),
     "adlens": "AdLens",
     "herts-quest": "Herts Quest (Game)",
     # Screenshots taken from the running apps, kept out of git (see .gitignore)
