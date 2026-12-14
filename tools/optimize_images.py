@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "assets", "img")
+OUT = os.path.join(ROOT, "public", "portfolio", "assets", "img")  # the portfolio is served at /portfolio/
 
 # Numbered screenshots (1.png, 2.jpeg, 2(2).png, ...) are picked up in numeric order and saved as
 # 01, 02, 02b, ... Portrait shots no wider than 720px are treated as phone screens.

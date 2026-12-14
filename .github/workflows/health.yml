@@ -1,0 +1,31 @@
+name: Health checks
+
+# Every 10 minutes, plus on demand from the Actions tab. GitHub can start
+# scheduled runs a few minutes late; the dashboard always shows when the last
+# check actually ran, so a late run is visible rather than hidden.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: health-checks
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

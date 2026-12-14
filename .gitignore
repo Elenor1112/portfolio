@@ -1,1 +1,8 @@
 _shots/
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel
+next-env.d.ts
+tsconfig.tsbuildinfo
