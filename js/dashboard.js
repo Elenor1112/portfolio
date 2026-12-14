@@ -153,7 +153,8 @@ function renderCards() {
       const now = STAGES.indexOf(e.stage);
       const segs = STAGES.map((s, i) => `<span class="track__seg ${i < now ? 'is-past' : ''} ${i === now ? 'is-now' : ''}" title="${s}"></span>`).join('');
       const doneM = e.milestones.filter((m) => m.done).length;
-      return `<button class="card" type="button" data-open="${esc(p.id)}" data-search-text="${esc(searchText(p, e))}" data-status="${e.status}" style="--a:${p.accent}">
+      return `<article class="card" data-card="${esc(p.id)}" data-search-text="${esc(searchText(p, e))}" data-status="${e.status}" style="--a:${p.accent}">
+        <button class="card__hit" type="button" data-open="${esc(p.id)}" aria-label="Open ${esc(p.title)} details and editor"></button>
         <span class="card__top">
           <span><span class="card__title">${esc(p.title)}</span><span class="card__cat">${esc(p.category)}</span></span>
           ${pill(e.status)}
@@ -170,15 +171,18 @@ function renderCards() {
         ${e.nextStep ? `<span><span class="card__label">Next</span><span class="card__next">${esc(e.nextStep)}</span></span>` : ''}
         <span class="card__foot">
           <span class="${isStale(e) ? 'is-stale' : ''}">Updated ${esc(ago(e.updated))}${e.milestones.length ? ` · ${doneM}/${e.milestones.length} milestones` : ''}</span>
-          ${e.draft ? '<span class="badge-draft">Draft</span>' : ''}
+          <span class="card__foot-end">
+            ${e.draft ? '<span class="badge-draft">Draft</span>' : ''}
+            ${p.url ? `<a class="card__live" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(p.title)} live (new tab)">Live <span aria-hidden="true">↗</span></a>` : '<span class="card__nolink">No public link</span>'}
+          </span>
         </span>
-      </button>`;
+      </article>`;
     })
     .join('');
 }
 
 const searchText = (p, e) =>
-  [p.title, p.category, e.reason, e.nextStep, e.stage, STATUSES[e.status].label, e.source, ...e.milestones.map((m) => m.label)].join(' ').toLowerCase();
+  [p.title, p.category, p.url, e.reason, e.nextStep, e.stage, STATUSES[e.status].label, e.source, ...e.milestones.map((m) => m.label)].join(' ').toLowerCase();
 
 function applyFilter(animate = false) {
   const q = filter.q.trim().toLowerCase();
@@ -234,6 +238,9 @@ function openSheet(id) {
         <h2 class="shead__title" id="sheet-title"><i aria-hidden="true"></i>${esc(p.title)}</h2>
         <p class="shead__sub">${esc(p.category)}</p>
         ${e.source ? `<p class="shead__src">Source: ${esc(e.source)}</p>` : ''}
+        ${p.url
+          ? `<a class="shead__live" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="shead__live-dot" aria-hidden="true"></span>Open live project <span aria-hidden="true">↗</span><small>${esc(p.url.replace(/^https?:\/\//, ''))}${p.urlNote ? ` · ${esc(p.urlNote)}` : ''}</small></a>`
+          : `<p class="shead__nolink">No public link${p.urlNote ? `: ${esc(p.urlNote)}` : ''}</p>`}
       </div>
       <button class="sclose" type="button" data-close aria-label="Close">✕</button>
     </header>
@@ -362,7 +369,7 @@ function closeSheet({ force = false } = {}) {
     sheet.classList.remove('is-closing', 'is-settled');
     sheet.style.removeProperty('transform');
     sheet.close();
-    const opener = editing && $(`.card[data-open="${CSS.escape(editing.id)}"]`);
+    const opener = editing && $(`.card[data-card="${CSS.escape(editing.id)}"] .card__hit`);
     editing = null;
     opener?.focus({ preventScroll: true });
   };
@@ -379,7 +386,7 @@ function saveSheet() {
   const id = editing.id;
   closeSheet({ force: true });
   render();
-  const card = $(`.card[data-open="${CSS.escape(id)}"]`);
+  const card = $(`.card[data-card="${CSS.escape(id)}"]`);
   if (card && !reducedMotion) {
     card.classList.add('is-flash');
     const off = (ev) => {

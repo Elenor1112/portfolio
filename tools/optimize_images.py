@@ -24,10 +24,14 @@ NUMBERED = {
     "adlens": "AdLens",
     "herts-quest": "Herts Quest (Game)",
     # Screenshots taken from the running apps, kept out of git (see .gitignore)
-    "ai-caller": os.path.join("_shots", "ai-caller"),
+    "ai-caller": os.path.join("_shots", "ai-caller-v2"),  # v2.0.0 customer-service agent, demo data
     "meta-bot": os.path.join("_shots", "meta-bot"),
     "nfc-card": os.path.join("_shots", "nfc-card"),
     "mutism": os.path.join("_shots", "mutism"),
+    "bombon": os.path.join("_shots", "bombon"),
+    "bybike": os.path.join("_shots", "bybike"),
+    "qafila": os.path.join("_shots", "qafila"),
+    "atlas": os.path.join("_shots", "atlas"),
 }
 
 # slug -> (source folder, [(output name, source file, kind)])

@@ -895,83 +895,6 @@
     "large": 1600,
     "small": 800
   },
-  "ai-caller/01": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/02": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/03": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/04": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/06": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/07": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/08": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/09": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/10": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/11": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "ai-caller/13": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
   "meta-bot/01": {
     "w": 1520,
     "h": 764,
@@ -1122,6 +1045,356 @@
   "mutism/12": {
     "w": 1300,
     "h": 1425,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/01": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/02": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/03": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/04": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/05": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/06": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/07": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/08": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bombon/09": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "bombon/10": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "bombon/11": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "bybike/01": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/02": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/03": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/04": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/05": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/06": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/07": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/08": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/09": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/10": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/11": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "bybike/12": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "bybike/13": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "qafila/01": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/02": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/03": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/04": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/05": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/06": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/07": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/08": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/09": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "qafila/10": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "qafila/11": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "qafila/12": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "atlas/01": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "atlas/02": {
+    "w": 720,
+    "h": 1560,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "ai-caller/01": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/02": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/03": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/04": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/05": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/06": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/07": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/08": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/09": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/10": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/11": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "ai-caller/12": {
+    "w": 1600,
+    "h": 1000,
     "kind": "desktop",
     "large": 1600,
     "small": 800

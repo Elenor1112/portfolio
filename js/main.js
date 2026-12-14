@@ -166,7 +166,20 @@ function projectText(p, i, total) {
     <p class="project__summary" data-anim>${esc(p.summary)}</p>
     <ul class="project__features">${p.features.map((f) => `<li data-anim>${esc(f)}</li>`).join('')}</ul>
     <ul class="badges" aria-label="Highlights">${p.highlights.map((t) => `<li class="badge">${esc(t)}</li>`).join('')}</ul>
-    <p class="project__stack"><span>Built with</span> ${p.stack.map(esc).join(' · ')}</p>`;
+    <p class="project__stack"><span>Built with</span> ${p.stack.map(esc).join(' · ')}</p>
+    ${liveHTML(p)}`;
+}
+
+// "Visit live" link for projects that have a public URL
+function liveHTML(p) {
+  if (!p.url) return '';
+  const host = p.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  return `<p class="project__live" data-anim>
+      <a class="live-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(p.title)} live (opens in a new tab)">
+        <span class="live-link__dot" aria-hidden="true"></span>Visit live<span class="live-link__arrow" aria-hidden="true">↗</span>
+      </a>
+      <span class="project__live-meta">${esc(host)}${p.urlNote ? ` · ${esc(p.urlNote)}` : ''}</span>
+    </p>`;
 }
 
 function renderProjects() {
