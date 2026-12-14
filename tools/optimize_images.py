@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, "assets", "img")
 NUMBERED = {
     "elenor-website": "Elenor Website",
     "elenor-os": "HR System",
-    "gts-erp": "Storage HR Accounting System",
+    "gts-erp": os.path.join("_shots", "gts-erp"),
     "geo-audit": os.path.join("_shots", "geo-audit"),
     "adlens": "AdLens",
     "herts-quest": "Herts Quest (Game)",

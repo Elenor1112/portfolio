@@ -63,11 +63,11 @@ export const status = {
   },
   'ERP-erp': {
     stage: 'Deployed',
-    progress: 80,
-    status: 'progress',
+    progress: 90,
+    status: 'live',
     reason:
-      'Already live at gts-system.vercel.app (auto-deploys from GitHub main, last on 7 Oct). A full premium redesign of every screen is now under way. The leave service, account summaries and PDFs are still pending, and the Neon credential should be rotated.',
-    nextStep: 'Finish the redesign, rerun the 156 server and 79 browser tests, then merge to main to redeploy.',
+      'Live at gts-system.vercel.app (auto-deploys from GitHub main). Redesigned on 14 Dec 2026, keeping the earlier layout: the dashboard now opens on the net position, with a metric band and an attention list. Also added: 44px touch targets and pinned table columns on phones, and an upgrade to Next.js 16.5.1. Server tests: 184 of 185 pass. Browser tests: 52 pass, 15 fail, and those failures were already there because the tests were not updated after earlier UI changes. The live site still runs on the dev/seed database, so test data is visible.',
+    nextStep: 'Rotate the Neon credential, move production to its own clean database, and update the outdated browser tests (client code field, Warehouses heading, reports markup).',
     updated: '2026-12-14',
     draft: true,
     source: 'D:/GTS System → github.com/Elenor1112/GTS-System',
@@ -76,9 +76,10 @@ export const status = {
       { label: 'Phase 2: bills, VAT, withholding (33/33 tests)', done: true },
       { label: 'Phase 3: geofenced attendance (26/26 tests)', done: true },
       { label: 'Live on Vercel', done: true },
-      { label: 'Premium redesign of every screen', done: false },
+      { label: 'Premium refinement pass + Next.js 16.5.1', done: true },
+      { label: 'Update stale browser tests', done: false },
       { label: 'Leave service, account summaries, PDFs', done: false },
-      { label: 'Rotate the database credential', done: false },
+      { label: 'Rotate the database credential; clean production database', done: false },
     ],
   },
   'geo-audit': {

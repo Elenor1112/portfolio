@@ -461,202 +461,6 @@
     "large": 1600,
     "small": 800
   },
-  "gts-erp/01": {
-    "w": 1600,
-    "h": 865,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/02": {
-    "w": 1600,
-    "h": 865,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/03": {
-    "w": 1600,
-    "h": 861,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/04": {
-    "w": 1600,
-    "h": 870,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/05": {
-    "w": 1600,
-    "h": 867,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/06": {
-    "w": 1600,
-    "h": 870,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/07": {
-    "w": 1600,
-    "h": 862,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/08": {
-    "w": 1600,
-    "h": 865,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/09": {
-    "w": 1600,
-    "h": 873,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/10": {
-    "w": 1600,
-    "h": 866,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/11": {
-    "w": 1600,
-    "h": 871,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/12": {
-    "w": 1600,
-    "h": 860,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/13": {
-    "w": 1600,
-    "h": 867,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/14": {
-    "w": 1600,
-    "h": 856,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/15": {
-    "w": 1600,
-    "h": 873,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/16": {
-    "w": 1600,
-    "h": 870,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/17": {
-    "w": 1600,
-    "h": 873,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/18": {
-    "w": 1600,
-    "h": 870,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/19": {
-    "w": 1600,
-    "h": 867,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/20": {
-    "w": 1600,
-    "h": 867,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/21": {
-    "w": 1600,
-    "h": 866,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/22": {
-    "w": 1600,
-    "h": 866,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/23": {
-    "w": 1600,
-    "h": 853,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/24": {
-    "w": 1600,
-    "h": 866,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/25": {
-    "w": 1600,
-    "h": 867,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/26": {
-    "w": 1600,
-    "h": 866,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/27": {
-    "w": 1600,
-    "h": 863,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "gts-erp/28": {
-    "w": 1600,
-    "h": 869,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
   "adlens/01": {
     "w": 940,
     "h": 770,
@@ -1479,6 +1283,202 @@
   "mutism/14": {
     "w": 1600,
     "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/01": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/02": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/03": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/04": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/05": {
+    "w": 1600,
+    "h": 867,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/06": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/07": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/08": {
+    "w": 1600,
+    "h": 865,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/09": {
+    "w": 1600,
+    "h": 873,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/10": {
+    "w": 1600,
+    "h": 866,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/11": {
+    "w": 1600,
+    "h": 871,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/12": {
+    "w": 1600,
+    "h": 860,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/13": {
+    "w": 1600,
+    "h": 867,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/14": {
+    "w": 1600,
+    "h": 856,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/15": {
+    "w": 1600,
+    "h": 873,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/16": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/17": {
+    "w": 1600,
+    "h": 873,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/18": {
+    "w": 1600,
+    "h": 870,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/19": {
+    "w": 1600,
+    "h": 867,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/20": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/21": {
+    "w": 1600,
+    "h": 866,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/22": {
+    "w": 1600,
+    "h": 866,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/23": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/24": {
+    "w": 1600,
+    "h": 866,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/25": {
+    "w": 1600,
+    "h": 867,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/26": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/27": {
+    "w": 1600,
+    "h": 863,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "gts-erp/28": {
+    "w": 1600,
+    "h": 869,
     "kind": "desktop",
     "large": 1600,
     "small": 800
