@@ -100,12 +100,12 @@ export const status = {
     ],
   },
   'agent-x': {
-    stage: 'Testing',
-    progress: 80,
-    status: 'progress',
+    stage: 'Deployed',
+    progress: 95,
+    status: 'live',
     reason:
-      'Redesign and Vercel deployment started on 14 Dec. Before that, the pipeline is built and tested, but it needs an always-on host to run its cron schedule, and none is set up. The last digest previews in logs/ are from 24 Sep, and the code was committed on 2 Nov.',
-    nextStep: 'Finish the premium redesign, deploy to Vercel with its own Neon database, then add the live link.',
+      'Live since 14 Dec. The dashboard runs on Vercel (agent-x-watch.vercel.app, team password) and reads the Neon database through a read-only role. The pipeline runs every morning on GitHub Actions and emails the daily digest. The first scheduled run fetched 46 sources and found 3 changes, which are waiting to be confirmed.',
+    nextStep: 'Remove the guessed pages that return 404 (pricing, products, services) from competitors.yaml, and decide on the 16 suggested rivals.',
     updated: '2026-12-14',
     draft: true,
     source: 'Desktop/Agent X',
@@ -113,7 +113,8 @@ export const status = {
       { label: 'Fetch → verify → fingerprint → detect pipeline', done: true },
       { label: 'Scoring and validated LLM interpretation', done: true },
       { label: 'Daily and weekly email digests', done: true },
-      { label: 'Scheduled production runs', done: false },
+      { label: 'Scheduled production runs (GitHub Actions)', done: true },
+      { label: 'Dashboard deployed on Vercel', done: true },
     ],
   },
   adlens: {

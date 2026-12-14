@@ -31,6 +31,7 @@ NUMBERED = {
     "bombon": os.path.join("_shots", "bombon"),
     "bybike": os.path.join("_shots", "bybike"),
     "qafila": os.path.join("_shots", "qafila"),
+    "agent-x": os.path.join("_shots", "agent-x"),
     "atlas": os.path.join("_shots", "atlas"),
 }
 
