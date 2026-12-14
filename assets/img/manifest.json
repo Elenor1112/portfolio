@@ -909,90 +909,6 @@
     "large": 720,
     "small": 360
   },
-  "mutism/01": {
-    "w": 720,
-    "h": 1561,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/02": {
-    "w": 600,
-    "h": 1301,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/03": {
-    "w": 600,
-    "h": 1301,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/04": {
-    "w": 600,
-    "h": 1301,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/05": {
-    "w": 720,
-    "h": 1558,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/06": {
-    "w": 720,
-    "h": 1558,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/07": {
-    "w": 720,
-    "h": 1558,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/08": {
-    "w": 1600,
-    "h": 1000,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
-  "mutism/09": {
-    "w": 720,
-    "h": 1558,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/10": {
-    "w": 720,
-    "h": 1558,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/11": {
-    "w": 720,
-    "h": 1558,
-    "kind": "phone",
-    "large": 720,
-    "small": 360
-  },
-  "mutism/12": {
-    "w": 1300,
-    "h": 1425,
-    "kind": "desktop",
-    "large": 1600,
-    "small": 800
-  },
   "bombon/01": {
     "w": 1600,
     "h": 1000,
@@ -1468,5 +1384,103 @@
     "kind": "phone",
     "large": 720,
     "small": 360
+  },
+  "mutism/01": {
+    "w": 720,
+    "h": 1561,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/02": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/03": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/04": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/05": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/06": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/07": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/08": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "mutism/09": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/10": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/11": {
+    "w": 720,
+    "h": 1558,
+    "kind": "phone",
+    "large": 720,
+    "small": 360
+  },
+  "mutism/12": {
+    "w": 1300,
+    "h": 1425,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "mutism/13": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
+  },
+  "mutism/14": {
+    "w": 1600,
+    "h": 1000,
+    "kind": "desktop",
+    "large": 1600,
+    "small": 800
   }
 }

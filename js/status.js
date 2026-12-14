@@ -224,12 +224,12 @@ export const status = {
     ],
   },
   mutism: {
-    stage: 'Testing',
-    progress: 65,
-    status: 'progress',
+    stage: 'Deployed',
+    progress: 85,
+    status: 'live',
     reason:
-      'Redesign and Vercel deployment started on 14 Dec. Before that, it was a working prototype, including the confession flow, but the sign model was trained on a single signer, so other people depend on Teach mode. No commits since 1 Nov and no deployment.',
-    nextStep: 'Finish the premium redesign, deploy to Vercel with its own Neon database, then add the live link.',
+      'Redesigned (“sanctuary at night”: lapis, gold leaf, arched panels, a path of lamps for the steps) and live on Vercel since 14 Dec, on its Neon database. The whole confession flow was tested end to end on the live site, including the live chat between the two sides. The sign model was still trained on a single signer, so other people depend on Teach mode.',
+    nextStep: 'Record signs from more signers and retrain; have the church review the prayers and the sin list before a pilot.',
     updated: '2026-12-14',
     draft: true,
     source: 'Desktop/Mutism',
@@ -238,7 +238,9 @@ export const status = {
       { label: 'Sign dictionary and Teach mode', done: true },
       { label: 'Live confession between two devices', done: true },
       { label: 'Multi-signer training data', done: false },
-      { label: 'Pilot deployment', done: false },
+      { label: 'Premium redesign', done: true },
+      { label: 'Deployed to Vercel', done: true },
+      { label: 'Pilot with the church', done: false },
     ],
   },
   'nfc-card': {
