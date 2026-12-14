@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Project Status — Elenor Developing Team</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1114">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1114'/%3E%3Cpath d='M44 18H20v28h24M20 32h18' stroke='%2367c8d5' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Glory-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash">
+  <a class="skip-link" href="#dash-main">Skip to content</a>
+
+  <header class="dbar">
+    <div class="dbar__inner container">
+      <a class="dbar__brand" href="index.html" aria-label="Back to the portfolio">
+        <picture>
+          <source srcset="assets/img/elenor-logo.webp" type="image/webp">
+          <img src="assets/img/elenor-logo.png" alt="Elenor" width="191" height="64">
+        </picture>
+      </a>
+      <div class="dbar__actions">
+        <button class="dbtn" type="button" data-export title="Download every status as JSON">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Export</span>
+        </button>
+        <label class="dbtn" title="Load statuses from a JSON file">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0 4 4m-4-4L8 8M5 19h14"/></svg><span>Import</span>
+          <input type="file" accept="application/json,.json" data-import hidden>
+        </label>
+        <button class="dbtn dbtn--quiet" type="button" data-reset title="Discard browser edits and reload js/status.js">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="dash-main" class="container dmain">
+    <section class="dhead" aria-labelledby="dash-title">
+      <p class="eyebrow"><span class="dot"></span>Internal · not linked from the portfolio</p>
+      <h1 class="dhead__title" id="dash-title">Project <em class="serif">status</em></h1>
+      <p class="dhead__sub" data-summary></p>
+    </section>
+
+    <section class="kpis" aria-label="Filter by status">
+      <div class="kpis__row" role="group" aria-label="Status filter" data-kpis></div>
+      <div class="kpis__meta" data-meta></div>
+    </section>
+
+    <div class="dtools">
+      <label class="dsearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <span class="visually-hidden">Search projects</span>
+        <input type="search" placeholder="Search projects, reasons, next steps…" data-search autocomplete="off">
+      </label>
+      <p class="dtools__count" aria-live="polite" data-count></p>
+    </div>
+
+    <section class="dsec" aria-labelledby="process-title">
+      <div class="dsec__head">
+        <h2 class="dsec__title" id="process-title">Process</h2>
+        <p class="dsec__hint">Where each project is in delivery. Tap a row for details.</p>
+      </div>
+      <div class="matrix" data-matrix-wrap>
+        <div class="matrix__inner" role="table" aria-label="Delivery stage per project" data-matrix></div>
+      </div>
+    </section>
+
+    <section class="dsec" aria-labelledby="projects-title">
+      <div class="dsec__head">
+        <h2 class="dsec__title" id="projects-title">Status &amp; reasons</h2>
+        <p class="dsec__hint">Sorted by what needs attention first.</p>
+      </div>
+      <div class="cards" data-cards></div>
+      <p class="dempty" data-empty hidden>No project matches this filter.</p>
+    </section>
+  </main>
+
+  <dialog class="sheet" aria-labelledby="sheet-title" data-sheet>
+    <div class="sheet__grip" data-grip aria-hidden="true"><span></span></div>
+    <form class="sheet__body" method="dialog" data-form novalidate></form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
