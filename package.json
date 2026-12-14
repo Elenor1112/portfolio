@@ -10,7 +10,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
-    "db:seed-status": "node --env-file-if-exists=.env.local scripts/seed-status.mjs",
     "check": "tsx --env-file-if-exists=.env.local scripts/check.ts"
   },
   "dependencies": {

@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     return [
       // The old status page lived here; it is now the private status board.
       { source: '/dashboard.html', destination: '/ops/status', permanent: false },
+      { source: '/portfolio/dashboard.html', destination: '/ops/status', permanent: false },
       // Everywhere outside the portfolio keeps Next's usual no-trailing-slash URLs.
       { source: '/:path((?!portfolio/).+)/', destination: '/:path', permanent: true },
     ];
