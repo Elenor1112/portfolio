@@ -305,7 +305,7 @@ export const projects = [
   },
   {
     id: 'herts-quest',
-    urlNote: 'Event build on Netlify; its address wasn’t recorded',
+    url: 'https://games-bundle.vercel.app',
     title: 'Herts Quest',
     category: 'Campus treasure-hunt game',
     accent: '#c084fc',

@@ -106,7 +106,10 @@ export const TOOL_META: Record<string, ToolMeta> = {
     check: { url: 'https://elenor-wassel.vercel.app' },
   },
   'church-app': { slug: 'church-app', group: 'apps', launch: 'mobile', weight: 80 },
-  'herts-quest': { slug: 'herts-quest', group: 'apps', launch: 'offline', weight: 50 },
+  'herts-quest': {
+    slug: 'herts-quest', group: 'apps', launch: 'web', access: 'open', weight: 50,
+    check: { url: 'https://games-bundle.vercel.app', expect: 'Herts Quest' },
+  },
 };
 
 export const LAUNCH_LABEL: Record<Launch, string> = {
