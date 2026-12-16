@@ -20,7 +20,8 @@ export default async function StatusBoardPage() {
 
   const [statuses, events, snap] = await Promise.all([listStatuses(), listEvents(300), getHealth()]);
 
-  const projects: BoardProject[] = groupedTools().flatMap((g) =>
+  const grouped = groupedTools();
+  const projects: BoardProject[] = grouped.flatMap((g) =>
     g.tools.map((t) => {
       const h = snap.tools[t.id];
       return {
@@ -29,6 +30,7 @@ export default async function StatusBoardPage() {
         title: t.title,
         category: t.category,
         group: g.label,
+        groupId: g.id,
         url: t.url,
         health: h && h.state !== 'unknown' ? { state: h.state, since: h.incident?.openedAt ?? null } : null,
         status: statuses[t.id] ?? null,
@@ -38,7 +40,7 @@ export default async function StatusBoardPage() {
 
   return (
     <main id="main" className="wrap ops">
-      <Board projects={projects} events={events} />
+      <Board projects={projects} groups={grouped.map((g) => ({ id: g.id, label: g.label }))} events={events} />
     </main>
   );
 }

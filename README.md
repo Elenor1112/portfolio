@@ -8,9 +8,9 @@ The Elenor team's site: the scroll-driven 3D portfolio as the home page, Elenor 
 | `/tools` | Elenor Tools: every product as a screenshot card, filters by group (`?group=`), ⌘K / Ctrl+K palette | everyone |
 | `/tools/<slug>` | One tool: what it does, screenshots, a live/offline pill, Open button | everyone |
 | `/status` | Public uptime page: 90 daily bars per tool and current incidents | everyone |
-| `/ops` | Launcher: every tool one click away with where its login is kept; pins and recent tools per browser | team password |
+| `/ops` | Redirects to the status board | team password |
 | `/ops/monitor` | Monitor: response times, incidents, "Check now" | team password |
-| `/ops/status` | Status board: stage, status, reason, next step, milestones and history per project | team password |
+| `/ops/status` | Status board: stage, status, reason, next step, milestones and history per project; filter by category, status or search | team password |
 
 `/portfolio` and `/portfolio/` (the portfolio's old address) redirect to `/`. `/dashboard.html` and `/portfolio/dashboard.html` (the old status page) redirect to `/ops/status`.
 
@@ -40,7 +40,7 @@ Other scripts: `npm test` (vitest), `npm run typecheck`, `npm run build`, `npm r
 ```
 app/(site)/              public pages: tools (showcase), tools/[slug], status
 app/ops/                 sign-in, monitor, status board and its JSON export
-components/              palette, showcase grid, live status pieces, ops launcher, board and editor
+components/              palette, showcase grid, live status pieces, status board and editor
 content/tools.ts         per-tool extras: group, launch type, access, health-check URL
 lib/catalog.ts           joins content/tools.ts with the portfolio's project data
 lib/health/              the checker, its storage, and the up/degraded/down rules
@@ -67,7 +67,7 @@ To add screenshots, drop numbered files (`1.png`, `2.jpeg`, …) into the projec
 - Raw checks are kept 92 days and rolled up into daily summaries (Cairo time) for the uptime bars.
 - GitHub can start scheduled runs a few minutes late, so every page shows when the last check actually ran.
 
-"Check now" on `/ops` runs the same checks immediately.
+"Check now" on `/ops/monitor` runs the same checks immediately.
 
 ## Status board
 

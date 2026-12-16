@@ -3,7 +3,7 @@
 import { Command } from 'cmdk';
 import { useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { BoardIcon, BookIcon, ExternalIcon, GridIcon, LockIcon, PulseIcon } from './icons';
+import { BoardIcon, BookIcon, ExternalIcon, GridIcon, PulseIcon } from './icons';
 
 /*
  * The command palette: the one place to reach any tool, page or action.
@@ -35,9 +35,8 @@ const PAGES = [
   { href: '/tools', label: 'All tools', icon: GridIcon, keywords: ['home', 'showcase'] },
   { href: '/status', label: 'Status and uptime', icon: PulseIcon, keywords: ['health', 'incidents', 'down'] },
   { href: '/', label: 'Portfolio', icon: BookIcon, keywords: ['case studies', 'work', 'home'], hard: true },
-  { href: '/ops', label: 'Team launcher', icon: LockIcon, keywords: ['private', 'operations', 'open', 'pinned'], hint: 'Team only' },
+  { href: '/ops/status', label: 'Status board', icon: BoardIcon, keywords: ['private', 'operations', 'projects', 'progress', 'blocked', 'category'], hint: 'Team only' },
   { href: '/ops/monitor', label: 'Monitor', icon: PulseIcon, keywords: ['private', 'check', 'response', 'uptime'], hint: 'Team only' },
-  { href: '/ops/status', label: 'Status board', icon: BoardIcon, keywords: ['projects', 'progress', 'blocked'], hint: 'Team only' },
 ];
 
 export function PaletteProvider({ tools, children }: { tools: PaletteTool[]; children: ReactNode }) {

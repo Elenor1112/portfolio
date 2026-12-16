@@ -9,7 +9,7 @@ export type LoginState = { error?: string };
 /** Only same-site paths inside the private area, so the form cannot be used to redirect elsewhere. */
 function safeNext(v: FormDataEntryValue | null) {
   const s = typeof v === 'string' ? v : '';
-  return s.startsWith('/ops') && !s.startsWith('//') && !s.startsWith('/ops/login') ? s : '/ops';
+  return s.startsWith('/ops') && !s.startsWith('//') && !s.startsWith('/ops/login') ? s : '/ops/status';
 }
 
 export async function login(_: LoginState, form: FormData): Promise<LoginState> {

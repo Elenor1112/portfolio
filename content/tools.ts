@@ -2,7 +2,7 @@
  * What the tools dashboard knows about each tool beyond its portfolio entry.
  *
  * Descriptions, screenshots and stacks stay in public/portfolio/js/data.js,
- * the one place they are written. This file only adds what a launcher and a
+ * the one place they are written. This file only adds what the dashboard and the
  * monitor need: where a tool sits, how it is opened, and how to tell
  * whether it is up. Keys are the portfolio project ids.
  */

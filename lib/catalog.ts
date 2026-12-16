@@ -2,7 +2,7 @@ import { projects as portfolioProjects, site as portfolioSite } from '@/public/p
 import { GROUPS, TOOL_META, type Access, type GroupId, type HealthCheck, type Launch } from '@/content/tools';
 
 /*
- * The tool catalog: each portfolio project joined to its launcher metadata.
+ * The tool catalog: each portfolio project joined to its dashboard metadata.
  * Pure data, safe on the server and in the browser.
  */
 

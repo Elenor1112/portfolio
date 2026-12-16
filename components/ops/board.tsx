@@ -17,8 +17,10 @@ import { Editor } from './editor';
  *   Needs attention: what a person should look at first.
  *   By stage: the delivery pipeline.
  *   Recent changes: everything that changed, newest first.
- * The view, the filter and the search live in the URL, so any view can be shared.
+ * The view, the category, the filter and the search live in the URL, so any view can be shared.
  */
+
+export type BoardGroup = { id: string; label: string };
 
 export type BoardProject = {
   id: string;
@@ -26,6 +28,7 @@ export type BoardProject = {
   title: string;
   category: string;
   group: string;
+  groupId: string;
   url?: string;
   health: { state: State; since: string | null } | null;
   status: ProjectStatus | null;
@@ -73,9 +76,10 @@ function setUrl(params: Record<string, string | null>) {
   window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
 }
 
-export function Board({ projects, events }: { projects: BoardProject[]; events: StatusEvent[] }) {
+export function Board({ projects, groups, events }: { projects: BoardProject[]; groups: BoardGroup[]; events: StatusEvent[] }) {
   const [now] = useState(() => Date.now());
   const [view, setView] = useState<View>('attention');
+  const [cat, setCat] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter | null>(null);
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState<string | null>(null);
@@ -87,10 +91,12 @@ export function Board({ projects, events }: { projects: BoardProject[]; events: 
     if (v && VIEWS.some((x) => x.id === v)) setView(v);
     const f = p.get('show') as Filter | null;
     if (f && (f in STATUSES || f in FLAG_LABEL)) setFilter(f);
+    const c = p.get('cat');
+    if (c && groups.some((g) => g.id === c)) setCat(c);
     setQ(p.get('q') ?? '');
     const e = p.get('edit');
     if (e && projects.some((x) => x.id === e)) setEditing(e);
-  }, [projects]);
+  }, [projects, groups]);
 
   useEffect(() => {
     if (!toast) return;
@@ -99,23 +105,35 @@ export function Board({ projects, events }: { projects: BoardProject[]; events: 
   }, [toast]);
 
   const chooseView = useCallback((v: View) => { setView(v); setUrl({ view: v === 'attention' ? null : v }); }, []);
+  const chooseCat = useCallback((c: string | null) => { setCat(c); setUrl({ cat: c }); }, []);
   const chooseFilter = (f: Filter | null) => { setFilter(f); setUrl({ show: f }); };
   const search = (v: string) => { setQ(v); setUrl({ q: v.trim() || null }); };
 
-  const visible = useMemo(() => projects.filter((p) => matches(p, filter, q.trim(), now)), [projects, filter, q, now]);
+  const inCat = useMemo(() => (cat ? projects.filter((p) => p.groupId === cat) : projects), [projects, cat]);
+  const visible = useMemo(() => inCat.filter((p) => matches(p, filter, q.trim(), now)), [inCat, filter, q, now]);
   const byId = useMemo(() => Object.fromEntries(projects.map((p) => [p.id, p])), [projects]);
 
+  // Each category counts what the status filter and search would leave in it.
+  const catCounts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const p of projects) if (matches(p, filter, q.trim(), now)) c[p.groupId] = (c[p.groupId] ?? 0) + 1;
+    return c;
+  }, [projects, filter, q, now]);
+  const catTotal = Object.values(catCounts).reduce((a, b) => a + b, 0);
+
+  // The status chips count within the chosen category.
   const counts = useMemo(() => {
     const c = { blocked: 0, hold: 0, progress: 0, live: 0, done: 0, stale: 0, down: 0, draft: 0 } as Record<Filter, number>;
-    for (const p of projects) {
+    for (const p of inCat) {
       if (p.status) c[p.status.status]++;
       if (p.status && isStale(p.status, now)) c.stale++;
       if (siteDown(p)) c.down++;
       if (p.status?.draft) c.draft++;
     }
     return c;
-  }, [projects, now]);
+  }, [inCat, now]);
   const attention = projects.filter((p) => needsLook(p, now)).length;
+  const catLabel = groups.find((g) => g.id === cat)?.label;
 
   // ⌘K: jump to any project's editor, or switch view.
   const commands = useMemo<PaletteCommand[]>(() => [
@@ -128,7 +146,8 @@ export function Board({ projects, events }: { projects: BoardProject[]; events: 
       run: () => setEditing(p.id),
     })),
     ...VIEWS.map((v) => ({ id: `view-${v.id}`, label: `Show ${v.label.toLowerCase()}`, group: 'Status board', run: () => chooseView(v.id) })),
-  ], [projects, chooseView]);
+    ...groups.map((g) => ({ id: `cat-${g.id}`, label: `Show only ${g.label}`, group: 'Status board', keywords: ['category'], run: () => chooseCat(g.id) })),
+  ], [projects, groups, chooseView, chooseCat]);
   usePaletteCommands(commands);
 
   const editingProject = editing ? byId[editing] : null;
@@ -148,17 +167,28 @@ export function Board({ projects, events }: { projects: BoardProject[]; events: 
         </a>
       </header>
 
+      <div className="board-cats" role="group" aria-label="Category">
+        <button type="button" aria-pressed={!cat} onClick={() => chooseCat(null)}>
+          All categories <span className="chip__n">{catTotal}</span>
+        </button>
+        {groups.map((g) => (
+          <button key={g.id} type="button" aria-pressed={cat === g.id} onClick={() => chooseCat(cat === g.id ? null : g.id)}>
+            {g.label} <span className="chip__n">{catCounts[g.id] ?? 0}</span>
+          </button>
+        ))}
+      </div>
+
       <div className="board-bar">
         <div className="chips" role="group" aria-label="Show only">
           <button type="button" className="chip" aria-pressed={!filter} onClick={() => chooseFilter(null)}>
-            All <span className="chip__n">{projects.length}</span>
+            All <span className="chip__n">{inCat.length}</span>
           </button>
-          {ATTENTION.map((k) => counts[k] > 0 && (
+          {ATTENTION.map((k) => (counts[k] > 0 || filter === k) && (
             <button key={k} type="button" className="chip chip--status" aria-pressed={filter === k} onClick={() => chooseFilter(filter === k ? null : k)} style={{ ['--c' as string]: STATUSES[k].color }}>
               <span className="pill-icon" aria-hidden="true">{STATUSES[k].icon}</span>{STATUSES[k].label} <span className="chip__n">{counts[k]}</span>
             </button>
           ))}
-          {(['down', 'stale', 'draft'] as const).map((k) => counts[k] > 0 && (
+          {(['down', 'stale', 'draft'] as const).map((k) => (counts[k] > 0 || filter === k) && (
             <button key={k} type="button" className="chip chip--flag" data-flag={k} aria-pressed={filter === k} onClick={() => chooseFilter(filter === k ? null : k)}>
               {FLAG_LABEL[k]} <span className="chip__n">{counts[k]}</span>
             </button>
@@ -179,8 +209,8 @@ export function Board({ projects, events }: { projects: BoardProject[]; events: 
 
       {visible.length === 0 && view !== 'recent' ? (
         <div className="ops-empty">
-          <p>No project matches {q ? `“${q.trim()}”` : 'this filter'}.</p>
-          <button type="button" className="btn btn--sm" onClick={() => { chooseFilter(null); search(''); }}>Show every project</button>
+          <p>No project {catLabel ? `in ${catLabel} ` : ''}matches {q ? `“${q.trim()}”` : 'this filter'}.</p>
+          <button type="button" className="btn btn--sm" onClick={() => { chooseCat(null); chooseFilter(null); search(''); }}>Show every project</button>
         </div>
       ) : view === 'attention' ? (
         <AttentionView projects={visible} now={now} onEdit={setEditing} />

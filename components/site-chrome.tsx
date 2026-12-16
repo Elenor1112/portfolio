@@ -33,7 +33,7 @@ export function SiteFooter() {
           <Link href="/status">Status</Link>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           {whatsapp && <a href={whatsapp.href} rel="noopener">WhatsApp</a>}
-          <Link href="/ops">Team sign-in</Link>
+          <Link href="/ops/status">Team sign-in</Link>
         </nav>
       </div>
     </footer>
