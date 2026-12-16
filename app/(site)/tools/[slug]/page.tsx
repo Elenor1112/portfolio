@@ -2,14 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Gallery } from '@/components/gallery';
-import { ArrowLeftIcon, DesktopIcon, ExternalIcon, PhoneIcon, TerminalIcon } from '@/components/icons';
-import { RelativeTime, UptimeStrip } from '@/components/live';
-import { STATE_LABEL } from '@/lib/health/labels';
+import { ArrowLeftIcon, ArrowRightIcon, DesktopIcon, ExternalIcon, PhoneIcon, TerminalIcon } from '@/components/icons';
+import { RelativeTime } from '@/components/live';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { ACCESS_LABEL, GROUPS, LAUNCH_LABEL } from '@/content/tools';
 import { TOOLS, groupedTools, toolBySlug } from '@/lib/catalog';
 import { getHealthCached } from '@/lib/health/cached';
-import { fmtMs, fmtPct } from '@/lib/view';
+import { fmtPct } from '@/lib/view';
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -48,7 +47,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     <>
       <SiteHeader />
       <main id="main" className="wrap">
-        <Link href={`/?group=${tool.group}`} className="crumb"><ArrowLeftIcon /> All tools</Link>
+        <Link href={`/tools?group=${tool.group}`} className="crumb"><ArrowLeftIcon /> All tools</Link>
 
         <header className="tool-head">
           <div>
@@ -73,28 +72,17 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           </div>
         </header>
 
-        {h && (
-          <section className="vitals" aria-label="Live status">
-            <div className="vitals__top">
-              <span className="vitals__state"><span className="light" data-state={h.state} aria-hidden="true" /> {STATE_LABEL[h.state]}</span>
-              {h.state !== 'down' && h.ms != null && <span className="vitals__fact">Answered in <strong>{fmtMs(h.ms)}</strong></span>}
-              <span className="vitals__fact">Checked <strong><RelativeTime iso={h.checkedAt} /></strong></span>
-              <span className="vitals__fact"><strong>{fmtPct(h.uptime30)}</strong> up over 30 days</span>
-              <span className="vitals__fact"><strong>{fmtPct(h.uptime90)}</strong> over 90 days</span>
-            </div>
-            {h.incident && (
-              <p className="vitals__incident">
-                Down since <RelativeTime iso={h.incident.openedAt} />: {h.incident.cause}
-              </p>
-            )}
-            <div className="vitals__scroll">
-              <UptimeStrip days={h.days} label={`${tool.title}: ${fmtPct(h.uptime90)} uptime over the last 90 days`} intro />
-              <div className="vitals__scale" aria-hidden="true"><span>90 days ago</span><span>Today</span></div>
-            </div>
-          </section>
+        {h && h.state !== 'unknown' && (
+          <p className="pulse" data-state={h.state}>
+            <span className="light" data-state={h.state} aria-hidden="true" />
+            <strong>{h.state === 'down' ? 'Offline right now' : 'Live'}</strong>
+            <span className="pulse__meta">checked <RelativeTime iso={h.checkedAt} /></span>
+            {h.uptime30 != null && <span className="pulse__meta">{fmtPct(h.uptime30)} up over 30 days</span>}
+            <Link href="/status" className="pulse__link">Uptime <ArrowRightIcon /></Link>
+          </p>
         )}
 
-        <Gallery title={tool.title} shots={tool.shots} />
+        <Gallery title={tool.title} shots={tool.shots} featured={tool.featured} host={tool.url ? new URL(tool.url).host : undefined} />
 
         <section className="facts">
           {tool.features.length > 0 && (

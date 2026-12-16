@@ -17,11 +17,12 @@ export function OpsHeader() {
           <span className="brand__name">Operations</span>
         </Link>
         <nav className="nav" aria-label="Operations">
-          <Link href="/ops" aria-current={path === '/ops' ? 'page' : undefined}>Monitor</Link>
+          <Link href="/ops" aria-current={path === '/ops' ? 'page' : undefined}>Launcher</Link>
+          <Link href="/ops/monitor" aria-current={path === '/ops/monitor' ? 'page' : undefined}>Monitor</Link>
           <Link href="/ops/status" aria-current={path === '/ops/status' ? 'page' : undefined}>
             <span className="nav__long">Status board</span><span className="nav__short" aria-hidden="true">Board</span>
           </Link>
-          <Link href="/" className="nav__wide">Public site</Link>
+          <Link href="/tools" className="nav__wide">Public site</Link>
         </nav>
         <SearchButton />
         <form action={logout}>

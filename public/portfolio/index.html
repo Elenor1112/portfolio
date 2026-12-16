@@ -34,6 +34,7 @@
           <li><a href="#about" data-scroll data-nav-link="about">About</a></li>
           <li><a href="#work" data-scroll data-nav-link="work">Work <span class="nav__count" data-work-count></span></a></li>
           <li><a href="#contact" data-scroll data-nav-link="contact">Contact</a></li>
+          <li><a class="nav__tools" href="/tools">Elenor Tools <span class="nav__tools-arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
@@ -55,6 +56,7 @@
         <div class="hero__cta" data-hero-line>
           <a class="btn btn--primary" href="#work" data-scroll>View selected work</a>
           <a class="btn btn--ghost" href="#contact" data-scroll>Get in touch</a>
+          <a class="btn btn--tools" href="/tools"><span class="dot" aria-hidden="true"></span>Explore Elenor Tools</a>
         </div>
       </div>
       <a class="hero__scroll" href="#about" data-scroll aria-label="Scroll to About">
@@ -84,6 +86,15 @@
         <h2 class="section-title" id="work-title" data-reveal>Seventeen products, <em class="serif">built to ship.</em></h2>
       </div>
       <div data-projects></div>
+      <div class="container tools-cta">
+        <a class="tools-banner" href="/tools" data-reveal>
+          <span class="tools-banner__glow" aria-hidden="true"></span>
+          <span class="eyebrow"><span class="dot"></span>Elenor Tools</span>
+          <strong class="tools-banner__title">Every product, <em class="serif">live in one place.</em></strong>
+          <span class="tools-banner__text">Open the web tools in a click, see what each one does, and check that it’s up.</span>
+          <span class="tools-banner__cta">Explore Elenor Tools <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </section>
 
     <section class="contact section" id="contact" aria-labelledby="contact-title">
@@ -99,7 +110,10 @@
       </div>
       <footer class="footer container">
         <span>© <span data-year></span> <span data-site="name"></span></span>
-        <a href="#hero" data-scroll>Back to top ↑</a>
+        <span class="footer__links">
+          <a href="/tools">Elenor Tools</a>
+          <a href="#hero" data-scroll>Back to top ↑</a>
+        </span>
       </footer>
     </section>
   </main>

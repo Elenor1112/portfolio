@@ -39,12 +39,14 @@ export type ToolMeta = {
   check?: HealthCheck;
   /** Higher sorts first within its group: the tools worth seeing first. */
   weight: number;
+  /** Shown large at the top of /tools. Keep it to three. */
+  spotlight?: boolean;
 };
 
 export const TOOL_META: Record<string, ToolMeta> = {
   // Business systems
   'ERP-erp': {
-    slug: 'erp', group: 'operations', launch: 'web', access: 'sign-in', weight: 100,
+    slug: 'erp', group: 'operations', launch: 'web', access: 'sign-in', weight: 100, spotlight: true,
     check: { url: 'https://gts-system.vercel.app' },
   },
   'elenor-os': {
@@ -62,7 +64,7 @@ export const TOOL_META: Record<string, ToolMeta> = {
 
   // AI agents
   'agent-x': {
-    slug: 'agent-x', group: 'agents', launch: 'web', access: 'sign-in', weight: 100,
+    slug: 'agent-x', group: 'agents', launch: 'web', access: 'sign-in', weight: 100, spotlight: true,
     check: { url: 'https://agent-x-watch.vercel.app' },
   },
   'geo-audit': {
@@ -82,7 +84,7 @@ export const TOOL_META: Record<string, ToolMeta> = {
 
   // Websites & stores
   'elenor-website': {
-    slug: 'elenor-website', group: 'sites', launch: 'web', access: 'open', weight: 100,
+    slug: 'elenor-website', group: 'sites', launch: 'web', access: 'open', weight: 100, spotlight: true,
     check: { url: 'https://www.elenor-marketing.com' },
   },
   bombon: {

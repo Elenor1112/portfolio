@@ -34,6 +34,8 @@ export type Tool = {
   urlNote?: string;
   check?: HealthCheck;
   weight: number;
+  /** Shown large at the top of /tools. */
+  spotlight: boolean;
   /** The image that represents the tool: its lead shot, or its first phone screen. */
   cover: Shot;
   /** Every screenshot, in the portfolio's order: lead, phone screens, gallery. */
@@ -95,6 +97,7 @@ function build(): Tool[] {
       urlNote: p.urlNote,
       check: meta.check,
       weight: meta.weight,
+      spotlight: meta.spotlight ?? false,
       cover: shots[0],
       shots,
       featured: p.featured ?? [],

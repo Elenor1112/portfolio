@@ -6,15 +6,15 @@ import { COOKIE, verifyToken } from '@/lib/auth';
  * except the sign-in page itself. The public catalog never reaches here.
  * Server actions under /ops check the session again themselves (lib/ops-auth.ts).
  *
- * It also sends /portfolio to /portfolio/. That redirect cannot live in
+ * It also sends the portfolio's old address, /portfolio and /portfolio/, to
+ * the home page, where the portfolio now lives. That redirect cannot live in
  * next.config.ts, whose path matching treats the trailing slash as optional
- * and would redirect /portfolio/ to itself.
+ * and would also catch the portfolio's own files under /portfolio/.
  */
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
-  if (path === '/portfolio') {
-    // A plain URL: NextURL would drop the trailing slash again.
-    return NextResponse.redirect(new URL(`/portfolio/${req.nextUrl.search}`, req.url), 308);
+  if (path === '/portfolio' || path === '/portfolio/') {
+    return NextResponse.redirect(new URL(`/${req.nextUrl.search}`, req.url), 308);
   }
   if (!path.startsWith('/ops') || path === '/ops/login') return NextResponse.next();
   const ok = await verifyToken(req.cookies.get(COOKIE)?.value, process.env.SESSION_SECRET);
@@ -27,4 +27,4 @@ export async function proxy(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ['/portfolio', '/ops', '/ops/:path*'] };
+export const config = { matcher: ['/portfolio', '/portfolio/', '/ops', '/ops/:path*'] };

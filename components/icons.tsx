@@ -21,3 +21,6 @@ export const DesktopIcon = (p: P) => (<svg {...base} {...p}><rect x="3" y="4" wi
 export const PhoneIcon = (p: P) => (<svg {...base} {...p}><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></svg>);
 export const TerminalIcon = (p: P) => (<svg {...base} {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>);
 export const SignOutIcon = (p: P) => (<svg {...base} {...p}><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10" /></svg>);
+export const GlobeIcon = (p: P) => (<svg {...base} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z" /></svg>);
+export const PinIcon = (p: P) => (<svg {...base} {...p}><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3zM12 14v6" /></svg>);
+export const MailIcon = (p: P) => (<svg {...base} {...p}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4 7 8 6 8-6" /></svg>);

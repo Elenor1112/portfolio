@@ -576,3 +576,50 @@ h1, h2, h3, p { margin: 0; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   html:not(.has-gsap) { scroll-behavior: auto; }
 }
+
+/* ---------- Elenor Tools links ---------- */
+.nav__links a.nav__tools {
+  color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.nav__links a.nav__tools:hover { border-color: var(--accent); color: var(--accent); }
+.nav__tools-arrow { transition: transform .3s var(--ease); }
+.nav__links a.nav__tools:hover .nav__tools-arrow { transform: translateX(3px); }
+@media (max-width: 720px) {
+  .nav__links li:last-child { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .nav__links a.nav__tools { border: 0; background: none; color: var(--accent); }
+}
+
+.btn--tools { gap: 10px; color: var(--accent); }
+.btn--tools:hover { color: var(--text); }
+.btn--tools .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+.tools-cta { padding-top: clamp(40px, 8vh, 96px); padding-bottom: clamp(64px, 12vh, 140px); }
+.tools-banner {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 14px; justify-items: start;
+  padding: clamp(28px, 5vw, 64px); border-radius: 28px; border: 1px solid var(--line-strong);
+  background: linear-gradient(160deg, rgba(103, 200, 213, 0.10), rgba(11, 17, 20, 0.2) 55%), var(--surface, #0f171b);
+  transition: border-color .4s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.tools-banner__glow {
+  position: absolute; z-index: -1; right: -20%; top: -60%; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(103, 200, 213, 0.28), transparent);
+  transition: transform .8s var(--ease);
+}
+.tools-banner__title { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.02; font-weight: 500; letter-spacing: -0.02em; max-width: 16ch; }
+.tools-banner__title .serif { color: var(--accent); }
+.tools-banner__text { color: var(--muted); font-size: clamp(16px, 1.2vw, 19px); max-width: 40em; }
+.tools-banner__cta {
+  margin-top: 12px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px;
+  transition: background-color .3s var(--ease);
+}
+.tools-banner__cta span { transition: transform .3s var(--ease); }
+.tools-banner:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-3px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8), 0 0 70px -20px color-mix(in srgb, var(--accent) 40%, transparent); }
+.tools-banner:hover .tools-banner__glow { transform: translate(-12%, 18%) scale(1.15); }
+.tools-banner:hover .tools-banner__cta { background: var(--accent); }
+.tools-banner:hover .tools-banner__cta span { transform: translateX(4px); }
+.tools-banner:active { transform: scale(0.99); }
+
+.footer__links { display: inline-flex; gap: 24px; flex-wrap: wrap; }

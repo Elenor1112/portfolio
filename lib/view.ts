@@ -10,6 +10,9 @@ export type ToolCard = {
   title: string;
   category: string;
   summary: string;
+  accent: string;
+  spotlight: boolean;
+  weight: number;
   group: Tool['group'];
   launch: Tool['launch'];
   access?: Tool['access'];
@@ -33,6 +36,9 @@ export function toCard(t: Tool, snap: HealthSnapshot): ToolCard {
     title: t.title,
     category: t.category,
     summary: t.summary,
+    accent: t.accent,
+    spotlight: t.spotlight,
+    weight: t.weight,
     group: t.group,
     launch: t.launch,
     access: t.access,

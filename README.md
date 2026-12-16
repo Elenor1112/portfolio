@@ -1,17 +1,18 @@
-# Elenor tools
+# Elenor portfolio and Elenor Tools
 
-The Elenor team's tools dashboard: every product the team has built, where to open it, and whether it is up right now. A password-protected operations area sits next to it for the team.
+The Elenor team's site: the scroll-driven 3D portfolio as the home page, Elenor Tools (a showcase of every product the team has built) next to it, and a password-protected area where the team opens and watches its tools.
 
 | Address | What it is | Who can see it |
 |---|---|---|
-| `/` | Tools home: live readout, tools grouped by what they do, filters, ⌘K / Ctrl+K palette | everyone |
-| `/tools/<slug>` | One tool: what it does, screenshots, live status, 90-day uptime, Open button | everyone |
+| `/` | The scroll-driven 3D portfolio. Links to Elenor Tools from its nav, hero, Work section and footer | everyone |
+| `/tools` | Elenor Tools: every product as a screenshot card, filters by group (`?group=`), ⌘K / Ctrl+K palette | everyone |
+| `/tools/<slug>` | One tool: what it does, screenshots, a live/offline pill, Open button | everyone |
 | `/status` | Public uptime page: 90 daily bars per tool and current incidents | everyone |
-| `/portfolio/` | The original scroll-driven 3D portfolio, unchanged | everyone |
-| `/ops` | Monitor: response times, incidents, "Check now", where each tool's login is kept | team password |
+| `/ops` | Launcher: every tool one click away with where its login is kept; pins and recent tools per browser | team password |
+| `/ops/monitor` | Monitor: response times, incidents, "Check now" | team password |
 | `/ops/status` | Status board: stage, status, reason, next step, milestones and history per project | team password |
 
-`/dashboard.html` and `/portfolio/dashboard.html` (the old status page) redirect to `/ops/status`.
+`/portfolio` and `/portfolio/` (the portfolio's old address) redirect to `/`. `/dashboard.html` and `/portfolio/dashboard.html` (the old status page) redirect to `/ops/status`.
 
 ## Stack
 
@@ -37,17 +38,17 @@ Other scripts: `npm test` (vitest), `npm run typecheck`, `npm run build`, `npm r
 ## Where things live
 
 ```
-app/(site)/              public pages: home, tools/[slug], status
+app/(site)/              public pages: tools (showcase), tools/[slug], status
 app/ops/                 sign-in, monitor, status board and its JSON export
-components/              palette, tool explorer, live status pieces, ops board and editor
+components/              palette, showcase grid, live status pieces, ops launcher, board and editor
 content/tools.ts         per-tool extras: group, launch type, access, health-check URL
 lib/catalog.ts           joins content/tools.ts with the portfolio's project data
 lib/health/              the checker, its storage, and the up/degraded/down rules
 lib/status*.ts           status board rules (validation, history diffs) and storage
-proxy.ts                 guards /ops/* and redirects /portfolio to /portfolio/
+proxy.ts                 guards /ops/* and redirects /portfolio to /
 db/schema.sql            tables: checks, check_days, incidents, project_status, status_events
 scripts/                 migrate.mjs, check.ts
-public/portfolio/        the legacy portfolio (plain HTML, CSS and JS, no build step)
+public/portfolio/        the portfolio (plain HTML, CSS and JS, no build step), served at / by rewrites in next.config.ts
 tools/optimize_images.py regenerates public/portfolio/assets/img from the original project folders
 ```
 

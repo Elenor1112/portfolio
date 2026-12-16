@@ -16,12 +16,12 @@ const glory = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? 'https://elenor-portfolio.vercel.app'),
-  title: { default: 'Elenor tools', template: '%s · Elenor tools' },
-  description: 'Every tool the Elenor team has built, in one place: open the ones on the web, see what the rest do, and check that they are up.',
+  title: { default: 'Elenor Tools', template: '%s · Elenor Tools' },
+  description: 'Every product the Elenor team has built, in one place: open the ones on the web and see what each one does.',
   icons: {
     icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1114'/%3E%3Cpath d='M44 18H20v28h24M20 32h18' stroke='%2367c8d5' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
   },
-  openGraph: { title: 'Elenor tools', description: 'Every tool the Elenor team has built, in one place.', type: 'website' },
+  openGraph: { title: 'Elenor Tools', description: 'Every product the Elenor team has built, in one place.', type: 'website' },
 };
 
 export const viewport: Viewport = {

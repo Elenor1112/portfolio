@@ -14,7 +14,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <h1>Team sign-in</h1>
         <p>Operations and the status board are for the Elenor team. The tools and their uptime are public.</p>
         <LoginForm next={next ?? '/ops'} />
-        <Link href="/" className="login__back">Back to the tools</Link>
+        <Link href="/tools" className="login__back">Back to the tools</Link>
       </div>
     </main>
   );

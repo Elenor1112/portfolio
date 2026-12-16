@@ -32,10 +32,11 @@ export function usePaletteCommands(cmds: PaletteCommand[]) {
 }
 
 const PAGES = [
-  { href: '/', label: 'All tools', icon: GridIcon, keywords: ['home', 'launcher'] },
+  { href: '/tools', label: 'All tools', icon: GridIcon, keywords: ['home', 'showcase'] },
   { href: '/status', label: 'Status and uptime', icon: PulseIcon, keywords: ['health', 'incidents', 'down'] },
-  { href: '/portfolio/', label: 'Portfolio', icon: BookIcon, keywords: ['case studies', 'work'], hard: true },
-  { href: '/ops', label: 'Operations', icon: LockIcon, keywords: ['private', 'monitor', 'check'], hint: 'Team only' },
+  { href: '/', label: 'Portfolio', icon: BookIcon, keywords: ['case studies', 'work', 'home'], hard: true },
+  { href: '/ops', label: 'Team launcher', icon: LockIcon, keywords: ['private', 'operations', 'open', 'pinned'], hint: 'Team only' },
+  { href: '/ops/monitor', label: 'Monitor', icon: PulseIcon, keywords: ['private', 'check', 'response', 'uptime'], hint: 'Team only' },
   { href: '/ops/status', label: 'Status board', icon: BoardIcon, keywords: ['projects', 'progress', 'blocked'], hint: 'Team only' },
 ];
 

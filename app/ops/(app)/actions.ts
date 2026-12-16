@@ -10,7 +10,7 @@ import { markReviewed, saveStatus } from '@/lib/status-store';
 /* Every action here is private: each one checks the team session first. */
 
 function refreshPublicPages() {
-  revalidatePath('/');
+  revalidatePath('/tools');
   revalidatePath('/status');
   revalidatePath('/tools/[slug]', 'page');
 }
